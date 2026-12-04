@@ -4,6 +4,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import PageTransition from "@/components/PageTransition";
+import { OG_IMAGES, ogImages } from "@/lib/page-images";
 
 export const metadata: Metadata = {
   title: "Conviene Forfettario o Ordinario? Simulatore 2026 | BurZero",
@@ -26,22 +27,14 @@ export const metadata: Metadata = {
     siteName: "BurZero",
     locale: "it_IT",
     type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "BurZero - Simulatore Regime Forfettario",
-        type: "image/jpeg",
-      },
-    ],
+    images: ogImages(OG_IMAGES.home),
   },
   twitter: {
     card: "summary_large_image",
     title: "Conviene Forfettario o Ordinario? Simulatore 2026 | BurZero",
     description:
       "Scopri quanto risparmi con il Regime Forfettario vs Ordinario. Simulazione reale con i tuoi numeri.",
-    images: ["/og-image.jpg"],
+    images: [{ url: OG_IMAGES.home.src, alt: OG_IMAGES.home.alt }],
   },
   robots: {
     index: true,

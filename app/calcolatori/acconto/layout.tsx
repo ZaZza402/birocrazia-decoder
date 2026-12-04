@@ -1,6 +1,10 @@
 ﻿import type { Metadata } from "next";
+import { OG_IMAGES, ogImages, twitterMeta } from "@/lib/page-images";
+import ImageJsonLd from "@/components/ImageJsonLd";
+import ToolInfo from "@/components/ToolInfo";
 
 export const metadata: Metadata = {
+  twitter: twitterMeta(OG_IMAGES.acconto),
   title:
     "Calcola Acconto Imposta Sostitutiva 2026 - Scadenza 30 Novembre | BurZero",
   description:
@@ -15,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Scopri quanto devi pagare di acconto sull'imposta sostitutiva e quando. Scadenza 30 novembre.",
     url: "https://burzero.alemstudio.it/calcolatori/acconto",
+    images: ogImages(OG_IMAGES.acconto),
     type: "website",
   },
 };
@@ -45,6 +50,11 @@ export default function AccontoLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <ImageJsonLd
+        image={OG_IMAGES.acconto}
+        pageUrl="https://burzero.alemstudio.it/calcolatori/acconto"
+      />
+      <ToolInfo tool="acconto" />
       {children}
     </>
   );

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { OG_IMAGES, ogImages, twitterMeta } from "@/lib/page-images";
+import ImageJsonLd from "@/components/ImageJsonLd";
+import ToolInfo from "@/components/ToolInfo";
 
 export const metadata: Metadata = {
+  twitter: twitterMeta(OG_IMAGES.fattura),
   title:
     "Generatore Pro-Forma / Avviso di Parcella 2026 - PDF Gratuito | BurZero",
   description:
@@ -15,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Avviso di Parcella PDF gratis. La fattura ufficiale parte solo a pagamento ricevuto.",
     url: "https://burzero.alemstudio.it/calcolatori/fattura",
+    images: ogImages(OG_IMAGES.fattura),
     type: "website",
   },
 };
@@ -54,6 +59,11 @@ export default function FatturaLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
+      <ImageJsonLd
+        image={OG_IMAGES.fattura}
+        pageUrl="https://burzero.alemstudio.it/calcolatori/fattura"
+      />
+      <ToolInfo tool="fattura" />
       {children}
     </>
   );

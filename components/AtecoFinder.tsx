@@ -237,9 +237,9 @@ export default function AtecoFinder() {
     <div className="min-h-screen bg-stone-50 pt-20 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* ── HEADER - compact on mobile ── */}
-        <div className="mb-6 border-b border-zinc-200 pb-5">
+        <div className="mb-5">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 mb-3">
+          <div className="flex items-center gap-1.5">
             <Link
               href="/"
               className="text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 hover:text-zinc-700 transition-colors"
@@ -251,13 +251,9 @@ export default function AtecoFinder() {
               ATECO {ATECO_RULESET_YEAR}
             </span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-black text-zinc-950 tracking-tight leading-none">
-            Trova il tuo Codice ATECO
-          </h1>
-          <p className="mt-2 text-sm text-zinc-500 max-w-xl">
+          <h1 className="sr-only">Trova il tuo Codice ATECO</h1>
+          <p className="sr-only">
             Cerca per professione - ottieni codice + coefficiente forfettario.
-          </p>
-          <p className="mt-1 text-[11px] text-zinc-600 max-w-xl">
             Catalogo codici: nomenclatura {ATECO_CATALOG_NOMENCLATURE_YEAR}.
             Regole fiscali applicate: {ATECO_RULESET_YEAR}.
           </p>

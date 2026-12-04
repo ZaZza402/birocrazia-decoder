@@ -3,6 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import {
+  OG_IMAGES,
+  ogImages,
+  twitterMeta,
+} from "@/lib/page-images";
+import {
   ATECO_BY_SLUG,
   ATECO_DATA,
   ATECO_CATALOG_NOMENCLATURE_YEAR,
@@ -42,6 +47,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    twitter: twitterMeta(OG_IMAGES.ateco),
     alternates: {
       canonical: `/calcolatori/ateco/${slug}`,
     },
@@ -49,6 +55,7 @@ export async function generateMetadata({
       title,
       description,
       url: `https://burzero.alemstudio.it/calcolatori/ateco/${slug}`,
+      images: ogImages(OG_IMAGES.ateco),
       type: "website",
     },
   };

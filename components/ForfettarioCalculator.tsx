@@ -319,29 +319,27 @@ export default function ForfettarioCalculator({
     <div className="min-h-screen bg-stone-50 pt-20 pb-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* ── HEADER ── */}
-        <div className="mb-10 border-b border-zinc-200 pb-6">
-          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-2">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
             Simulatore Fiscale 2026
-          </p>
-          {scenarioLabel && (
-            <p className="text-xs font-mono text-zinc-600 mb-2 tracking-tight">
-              {scenarioLabel}
-            </p>
-          )}
-          <h1 className="text-4xl md:text-5xl font-black text-zinc-950 tracking-tight leading-none">
-            Forfettario vs Ordinario
-          </h1>
-          <p className="mt-3 text-base text-zinc-500 max-w-xl">
-            Inserisci i tuoi dati per scoprire quale regime ti lascia più soldi
-            in tasca.
+            {scenarioLabel && (
+              <span className="ml-2 font-mono normal-case tracking-tight">
+                · {scenarioLabel}
+              </span>
+            )}
           </p>
           <button
             onClick={handleShare}
-            className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-editorial text-zinc-600 hover:text-zinc-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-editorial text-zinc-600 hover:text-zinc-700 transition-colors"
           >
             <Share2 className="w-3 h-3" />
             {copied ? "Copiato!" : "Condividi"}
           </button>
+          <h1 className="sr-only">Forfettario vs Ordinario</h1>
+          <p className="sr-only">
+            Inserisci i tuoi dati per scoprire quale regime ti lascia più soldi
+            in tasca.
+          </p>
         </div>
 
         <aside className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-zinc-800">

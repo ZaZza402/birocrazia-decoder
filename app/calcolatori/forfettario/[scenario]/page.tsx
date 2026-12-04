@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ForfettarioCalculator from "@/components/ForfettarioCalculator";
 import { SCENARIOS } from "@/lib/scenarios";
+import { ogImages, scenarioOgImage, twitterMeta } from "@/lib/page-images";
 import { formatCurrency } from "@/lib/forfettario-utils";
 import { ATECO_BY_CODE, getAtecoSlug } from "@/lib/ateco-data";
 
@@ -24,6 +25,7 @@ export async function generateMetadata({
   return {
     title: `${scenario.title} | BurZero`,
     description: scenario.description,
+    twitter: twitterMeta(scenarioOgImage(scenario.slug)),
     alternates: {
       canonical: `/calcolatori/forfettario/${scenario.slug}`,
     },
@@ -31,6 +33,7 @@ export async function generateMetadata({
       title: `${scenario.title} | BurZero`,
       description: scenario.description,
       url: `https://burzero.alemstudio.it/calcolatori/forfettario/${scenario.slug}`,
+      images: ogImages(scenarioOgImage(scenario.slug)),
       type: "website",
     },
   };

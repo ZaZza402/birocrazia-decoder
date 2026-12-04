@@ -167,14 +167,12 @@ export default function CliffTracker() {
     <div className="min-h-screen bg-stone-50 pt-20 pb-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* HEADER */}
-        <div className="mb-10 border-b border-zinc-200 pb-6">
-          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-2">
+        <div className="mb-5">
+          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
             Tax Cliff Monitor {TAX_YEAR}
           </p>
-          <h1 className="text-4xl md:text-5xl font-black text-zinc-950 tracking-tight leading-none">
-            Traccia il Fatturato
-          </h1>
-          <p className="mt-3 text-base text-zinc-500 max-w-xl">
+          <h1 className="sr-only">Traccia il Fatturato</h1>
+          <p className="sr-only">
             Inserisci il fatturato mensile e monitora la distanza dalla Tax
             Cliff di €{CLIFF.toLocaleString("it-IT")}. Nessun account, nessun
             server.

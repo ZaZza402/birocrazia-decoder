@@ -479,20 +479,13 @@ export default function FatturaGenerator() {
       <main className="min-h-screen bg-stone-50 pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           {/* Page header */}
-          <div className="mb-8 pt-4">
-            <div className="flex items-center gap-3 mb-2">
-              <FileText className="w-5 h-5 text-zinc-600" />
-              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
-                Strumento 05 - Emetti
-              </p>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-zinc-950 leading-none mb-2">
-              Pro-Forma /{" "}
-              <span className="text-zinc-600 font-normal">
-                Avviso di Parcella
-              </span>
-            </h1>
-            <p className="text-zinc-500 text-sm">
+          <div className="mb-5">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-editorial font-semibold text-zinc-600">
+              <FileText className="w-4 h-4" />
+              Strumento 05 - Emetti
+            </p>
+            <h1 className="sr-only">Pro-Forma / Avviso di Parcella</h1>
+            <p className="sr-only">
               Documento di richiesta pagamento - non è una fattura fiscale. La
               fattura elettronica parte solo a incasso avvenuto.
             </p>

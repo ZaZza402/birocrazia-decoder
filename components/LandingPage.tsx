@@ -1,8 +1,10 @@
 import "../LandingPage.css";
 import Link from "next/link";
+import Image from "next/image";
 import { AlertTriangle, ArrowRight } from "lucide-react";
 import InstallAppButton from "@/components/InstallAppButton";
 import ToolDirectory from "@/components/ToolDirectory";
+import { PAGE_IMAGES } from "@/lib/page-images";
 
 export default function LandingPage() {
   const jsonLd = {
@@ -107,6 +109,40 @@ export default function LandingPage() {
                 <span>2 minuti</span>
                 <span className="w-px h-3 bg-zinc-700"></span>
                 <span>PDF incluso</span>
+              </div>
+            </div>
+          </div>
+          <div className="relative h-80 sm:h-96 md:h-auto md:aspect-[2752/1536] overflow-hidden">
+            <Image
+              src={PAGE_IMAGES.heroHome.src}
+              alt={PAGE_IMAGES.heroHome.alt}
+              fill
+              priority
+              sizes="100vw"
+              quality={85}
+              className="object-cover object-[62%_50%] md:object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-zinc-950/20 md:bg-gradient-to-r md:from-zinc-950/90 md:via-zinc-950/40 md:to-transparent"
+            />
+            <div className="absolute inset-0 flex items-end md:items-center">
+              <div className="max-w-5xl w-full mx-auto px-6 pb-8 md:pb-0">
+                <p className="text-xs uppercase tracking-editorial font-semibold text-red-400 mb-3">
+                  La soglia
+                </p>
+                <p className="text-3xl md:text-5xl font-black leading-tight max-w-md">
+                  Superi gli <span className="text-red-500">€85.000</span>?
+                  <br />
+                  Il forfettario finisce l&apos;anno dopo.
+                </p>
+                <Link
+                  href="/calcolatori/cliff"
+                  className="inline-flex items-center gap-2 mt-5 text-xs font-bold uppercase tracking-editorial text-white hover:text-red-400 transition-colors"
+                >
+                  Monitora il tuo fatturato
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
             </div>
           </div>

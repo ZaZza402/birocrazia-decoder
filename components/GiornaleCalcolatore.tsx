@@ -723,26 +723,21 @@ export default function GiornaleCalcolatore() {
     <div className="min-h-screen bg-stone-50 pt-20 pb-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="mb-8 border-b border-zinc-200 pb-6">
-          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-2">
+        <div className="mb-5">
+          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
             Registro Incassi {TAX_YEAR}
+            {ytdTotal > 0 && (
+              <span className="ml-2 font-mono normal-case tracking-tight text-zinc-950">
+                · {formatCurrency(ytdTotal)} fatturati
+              </span>
+            )}
           </p>
-          <h1 className="text-4xl md:text-5xl font-black text-zinc-950 tracking-tight leading-none">
-            Logga ogni incasso.
-          </h1>
-          <p className="mt-3 text-base text-zinc-500 max-w-xl">
+          <h1 className="sr-only">Logga ogni incasso.</h1>
+          <p className="sr-only">
             Registra ogni pagamento ricevuto, vedi subito quanto puoi spendere e
             quanto accantonare. Il Tax Cliff Monitor si aggiorna
             automaticamente.
           </p>
-          {ytdTotal > 0 && (
-            <p className="mt-4 text-2xl font-black font-mono text-zinc-950">
-              {formatCurrency(ytdTotal)}{" "}
-              <span className="text-sm font-normal text-zinc-600">
-                fatturati nel {TAX_YEAR}
-              </span>
-            </p>
-          )}
         </div>
 
         {/* Profile drawer */}

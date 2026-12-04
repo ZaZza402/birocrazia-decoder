@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { OG_IMAGES, ogImages, twitterMeta } from "@/lib/page-images";
+import ImageJsonLd from "@/components/ImageJsonLd";
+import ToolInfo from "@/components/ToolInfo";
 
 export const metadata: Metadata = {
+  twitter: twitterMeta(OG_IMAGES.forfettario),
   title:
     "Simulatore Regime Forfettario 2026 - Calcolo Tasse Partita IVA | BurZero",
   description:
@@ -15,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Calcola esattamente quanto risparmi tra Regime Forfettario e Ordinario. Report PDF gratuito.",
     url: "https://burzero.alemstudio.it/calcolatori/forfettario",
+    images: ogImages(OG_IMAGES.forfettario),
     type: "website",
   },
 };
@@ -52,6 +57,11 @@ export default function ForfettarioLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorSchema) }}
       />
+      <ImageJsonLd
+        image={OG_IMAGES.forfettario}
+        pageUrl="https://burzero.alemstudio.it/calcolatori/forfettario"
+      />
+      <ToolInfo tool="forfettario" />
       {children}
     </>
   );

@@ -56,32 +56,28 @@ export default function AccontoCalculator({
     <div className="min-h-screen bg-stone-50 pt-20 pb-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* HEADER */}
-        <div className="mb-10 border-b border-zinc-200 pb-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-2">
-                Acconto Imposta Sostitutiva {TAX_YEAR}
-              </p>
-              <h1 className="text-4xl md:text-5xl font-black text-zinc-950 tracking-tight leading-none">
-                Calcola il tuo Acconto
-              </h1>
-              <p className="mt-3 text-base text-zinc-500 max-w-xl">
-                Quanto devi versare di acconto sull&apos;imposta sostitutiva?
-                Calcola le rate e le scadenze.
-              </p>
-            </div>
-            {isNovemberUrgent && (
-              <div className="flex-shrink-0 bg-red-600 text-white px-4 py-3 text-center">
-                <p className="text-[10px] uppercase tracking-editorial font-semibold">
-                  Scadenza
-                </p>
-                <p className="text-2xl font-black font-mono leading-tight">
-                  {daysToSecondRata}
-                </p>
-                <p className="text-[10px] font-semibold">giorni</p>
-              </div>
-            )}
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
+              Acconto Imposta Sostitutiva {TAX_YEAR}
+            </p>
+            <h1 className="sr-only">Calcola il tuo Acconto</h1>
+            <p className="sr-only">
+              Quanto devi versare di acconto sull&apos;imposta sostitutiva?
+              Calcola le rate e le scadenze.
+            </p>
           </div>
+          {isNovemberUrgent && (
+            <div className="flex-shrink-0 bg-red-600 text-white px-4 py-3 text-center">
+              <p className="text-[10px] uppercase tracking-editorial font-semibold">
+                Scadenza
+              </p>
+              <p className="text-2xl font-black font-mono leading-tight">
+                {daysToSecondRata}
+              </p>
+              <p className="text-[10px] font-semibold">giorni</p>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

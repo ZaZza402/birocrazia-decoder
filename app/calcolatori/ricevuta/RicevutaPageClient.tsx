@@ -106,11 +106,12 @@ export default function RicevutaPageClient() {
   return (
     <main className="min-h-screen bg-stone-50 px-4 pb-16 pt-24 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-8 max-w-3xl">
-          <h1 className="text-3xl font-black tracking-tight text-zinc-950 sm:text-4xl">
-            Ricevuta per prestazione occasionale
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-zinc-600">
+        <header className="mb-5">
+          <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
+            Ricevuta Prestazione Occasionale
+          </p>
+          <h1 className="sr-only">Ricevuta per prestazione occasionale</h1>
+          <p className="sr-only">
             Inserisci i dati, controlla il compenso e scarica la ricevuta in PDF.
             Il documento viene creato nel browser, senza inviare i dati del modulo.
           </p>

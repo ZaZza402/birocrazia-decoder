@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original AI-generated sources (optimized copies live in public/)
+/image-sources/

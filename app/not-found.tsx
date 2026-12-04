@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Home, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { PAGE_IMAGES } from "@/lib/page-images";
 
 export default function NotFound() {
   return (
@@ -19,6 +21,19 @@ export default function NotFound() {
         </div>
 
         {/* ── CTAs ── */}
+        <div className="mb-10 border border-zinc-200">
+          <Image
+            src={PAGE_IMAGES.notFound.src}
+            alt={PAGE_IMAGES.notFound.alt}
+            width={PAGE_IMAGES.notFound.width}
+            height={PAGE_IMAGES.notFound.height}
+            sizes="(min-width: 512px) 512px, 100vw"
+            quality={85}
+            priority
+            className="w-full h-auto"
+          />
+        </div>
+
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             href="/"

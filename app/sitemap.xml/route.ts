@@ -1,5 +1,11 @@
 import { ATECO_DATA, getAtecoSlug } from "@/lib/ateco-data";
 import { SCENARIOS } from "@/lib/scenarios";
+import {
+  OG_IMAGES,
+  STATIC_PAGE_IMAGES,
+  scenarioOgImage,
+  type SiteImage,
+} from "@/lib/page-images";
 
 export const dynamic = "force-dynamic";
 
@@ -56,23 +62,50 @@ const STATIC_PAGES: Array<{
   },
 ];
 
+function xmlEscape(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function imageEntries(images: SiteImage[]): string {
+  return images
+    .map(
+      (img) => `
+    <image:image>
+      <image:loc>${BASE_URL}${img.src}</image:loc>
+      <image:caption>${xmlEscape(img.alt)}</image:caption>
+    </image:image>`,
+    )
+    .join("");
+}
+
 function urlEntry(
   path: string,
   lastmod: string,
   changefreq: string,
   priority: string,
+  images: SiteImage[] = [],
 ): string {
   return `  <url>
     <loc>${BASE_URL}${path}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
+    <priority>${priority}</priority>${imageEntries(images)}
   </url>`;
 }
 
 function buildXml(): string {
   const staticEntries = STATIC_PAGES.map((p) =>
-    urlEntry(p.path, p.lastmod, p.changefreq, p.priority),
+    urlEntry(
+      p.path,
+      p.lastmod,
+      p.changefreq,
+      p.priority,
+      STATIC_PAGE_IMAGES[p.path],
+    ),
   );
 
   const scenarioEntries = SCENARIOS.map((s) =>
@@ -81,6 +114,7 @@ function buildXml(): string {
       "2026-03-27",
       "monthly",
       "0.8",
+      [scenarioOgImage(s.slug)],
     ),
   );
 
@@ -90,11 +124,12 @@ function buildXml(): string {
       "2026-08-25",
       "monthly",
       "0.6",
+      [OG_IMAGES.ateco],
     ),
   );
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${[...staticEntries, ...scenarioEntries, ...atecoEntries].join("\n")}
 </urlset>`;
 }
