@@ -80,12 +80,12 @@ export default function AccontoCalculator({
           )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
           {/* ── LEFT: INPUTS ── */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-3 sm:space-y-5">
             {/* Method toggle */}
-            <div className="bg-white border border-zinc-200 p-6">
-              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-4">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
+              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-3 sm:mb-4">
                 Metodo di Calcolo
               </p>
               <div className="flex border border-zinc-300 mb-4">
@@ -117,7 +117,7 @@ export default function AccontoCalculator({
               </p>
             </div>
 
-            <div className="bg-white border border-zinc-200 p-6">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
               <label className="flex items-center justify-between gap-3 text-xs font-semibold text-zinc-500 uppercase tracking-editorial mb-1.5">
                 <span>Anno di attività</span>
                 <InfoTooltip content="Se sei al primo anno di attività, l'acconto non è dovuto. Dal secondo anno in poi si applica il calcolo storico o previsionale." />
@@ -141,7 +141,7 @@ export default function AccontoCalculator({
             </div>
 
             {/* Previous year tax input */}
-            <div className="bg-white border border-zinc-200 p-6">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
               <label className="flex items-center text-xs font-semibold text-zinc-500 uppercase tracking-editorial mb-1.5">
                 Imposta Sostitutiva {TAX_YEAR - 1}
                 <InfoTooltip
@@ -196,7 +196,7 @@ export default function AccontoCalculator({
             </div>
 
             {/* Help section */}
-            <div className="bg-zinc-50 border border-zinc-200 p-5 space-y-3">
+            <div className="bg-zinc-50 border border-zinc-200 p-4 sm:p-5 space-y-2 sm:space-y-3">
               <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
                 Non sai la tua imposta sostitutiva?
               </p>
@@ -218,10 +218,10 @@ export default function AccontoCalculator({
           </div>
 
           {/* ── RIGHT: RESULTS ── */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-3 sm:space-y-5">
             {/* Total */}
             <div
-              className={`bg-white border p-6 ${
+              className={`bg-white border p-4 sm:p-6 ${
                 result.nessunPagamento
                   ? "border-zinc-200"
                   : "border-l-4 border-l-zinc-950 border-zinc-200"
@@ -242,7 +242,7 @@ export default function AccontoCalculator({
                 </div>
               ) : (
                 <div>
-                  <p className="text-5xl font-black font-mono tabular text-zinc-950 leading-none">
+                  <p className="text-4xl sm:text-5xl font-black font-mono tabular text-zinc-950 leading-none break-words">
                     {formatCurrency(result.totale)}
                   </p>
                   <p className="text-xs text-zinc-500 mt-2">
@@ -272,7 +272,7 @@ export default function AccontoCalculator({
                   {/* Prima rata */}
                   {!result.unicaRata && (
                     <div
-                      className={`bg-white border p-5 ${isJuneUrgent ? "border-l-4 border-l-amber-500 border-zinc-200" : "border-zinc-200"}`}
+                      className={`bg-white border p-4 sm:p-5 ${isJuneUrgent ? "border-l-4 border-l-amber-500 border-zinc-200" : "border-zinc-200"}`}
                     >
                       <div className="flex items-start justify-between mb-3">
                         <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
@@ -301,7 +301,7 @@ export default function AccontoCalculator({
 
                   {/* Seconda rata / unica */}
                   <div
-                    className={`bg-white border p-5 ${result.unicaRata ? "sm:col-span-2" : ""} ${isNovemberUrgent ? "border-l-4 border-l-red-600 border-zinc-200" : "border-zinc-200"}`}
+                    className={`bg-white border p-4 sm:p-5 ${result.unicaRata ? "sm:col-span-2" : ""} ${isNovemberUrgent ? "border-l-4 border-l-red-600 border-zinc-200" : "border-zinc-200"}`}
                   >
                     <div className="flex items-start justify-between mb-3">
                       <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
@@ -337,7 +337,7 @@ export default function AccontoCalculator({
                 </div>
 
                 {/* Info note */}
-                <div className="bg-white border border-zinc-200 p-5">
+                <div className="bg-white border border-zinc-200 p-4 sm:p-5">
                   <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-2">
                     Come si paga
                   </p>

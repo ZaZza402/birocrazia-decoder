@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -128,7 +128,7 @@ function ProfileDrawer({
   }
 
   return (
-    <div className="mb-6">
+    <div className="mb-4 sm:mb-6">
       {/* Pull tab */}
       <button
         onClick={onToggle}
@@ -160,7 +160,7 @@ function ProfileDrawer({
 
       {/* Drawer body */}
       {isOpen && (
-        <div className="bg-white border-x border-b border-zinc-200 p-5 space-y-5">
+        <div className="bg-white border-x border-b border-zinc-200 p-4 sm:p-5 space-y-4 sm:space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {/* ATECO */}
             <div className="sm:col-span-2">
@@ -310,7 +310,7 @@ function EntryRow({
 
   if (isEditing) {
     return (
-      <div className="flex items-center gap-2 py-2 border-b border-zinc-100 last:border-0">
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 py-2 border-b border-zinc-100 last:border-0">
         <span className="text-[10px] font-mono text-zinc-500 w-8 flex-shrink-0">
           {formatDateShort(entry.date)}
         </span>
@@ -321,7 +321,7 @@ function EntryRow({
           onChange={(e) => setEditAmount(e.target.value)}
           onKeyDown={handleKeyDown}
           autoFocus
-          className="w-24 text-sm font-mono border-b border-zinc-400 bg-transparent focus:outline-none focus:border-zinc-700 py-0.5"
+          className="w-20 sm:w-24 min-w-0 text-base sm:text-sm font-mono border-b border-zinc-400 bg-transparent focus:outline-none focus:border-zinc-700 py-1 sm:py-0.5"
           placeholder="Importo"
         />
         <input
@@ -329,19 +329,19 @@ function EntryRow({
           value={editLabel}
           onChange={(e) => setEditLabel(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="flex-1 min-w-0 text-xs border-b border-zinc-300 bg-transparent focus:outline-none focus:border-zinc-600 py-0.5 text-zinc-600"
+          className="flex-1 min-w-[5rem] text-base sm:text-xs border-b border-zinc-300 bg-transparent focus:outline-none focus:border-zinc-600 py-1 sm:py-0.5 text-zinc-600"
           placeholder="Descrizione (opzionale)"
         />
         <button
           onClick={handleSave}
-          className="p-1 text-emerald-600 hover:text-emerald-700 flex-shrink-0"
+          className="p-2 sm:p-1 text-emerald-600 hover:text-emerald-700 flex-shrink-0"
           aria-label="Salva modifica"
         >
           <Check className="w-3.5 h-3.5" />
         </button>
         <button
           onClick={onCancelEdit}
-          className="p-1 text-zinc-600 hover:text-zinc-700 flex-shrink-0"
+          className="p-2 sm:p-1 text-zinc-600 hover:text-zinc-700 flex-shrink-0"
           aria-label="Annulla modifica"
         >
           <XIcon className="w-3.5 h-3.5" />
@@ -372,14 +372,14 @@ function EntryRow({
           setEditLabel(entry.label);
           onStartEdit(entry.id);
         }}
-        className="p-1 text-zinc-500 hover:text-zinc-600 flex-shrink-0 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+        className="p-2 sm:p-1 text-zinc-600 hover:text-zinc-700 flex-shrink-0 [@media(hover:hover)]:sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
         aria-label="Modifica"
       >
         <Pencil className="w-3 h-3" />
       </button>
       <button
         onClick={() => onDelete(entry.id)}
-        className="p-1 text-zinc-500 hover:text-red-500 flex-shrink-0 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+        className="p-2 sm:p-1 text-zinc-600 hover:text-red-500 flex-shrink-0 [@media(hover:hover)]:sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
         aria-label="Elimina incasso"
       >
         <Trash2 className="w-3.5 h-3.5" />
@@ -470,14 +470,14 @@ function MonthPanel({
       {/* Month header - always visible */}
       <button
         onClick={onToggle}
-        className={`w-full flex items-center justify-between px-5 py-4 transition-colors ${
+        className={`w-full flex items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4 transition-colors ${
           isCurrentMonth
             ? "bg-zinc-950 text-white"
             : "bg-white border border-zinc-200 text-zinc-700 hover:border-zinc-400"
         }`}
         aria-expanded={isExpanded}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3">
           <span
             className={`text-sm font-black ${isCurrentMonth ? "text-white" : "text-zinc-950"}`}
           >
@@ -494,14 +494,14 @@ function MonthPanel({
             </span>
           )}
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           {(total > 0 || entries.length > 0) && (
             <span
               className={`text-sm font-mono font-bold ${isCurrentMonth ? "text-white" : "text-zinc-700"}`}
             >
               {formatCurrency(total)}
               <span
-                className={`ml-2 text-[10px] font-normal ${isCurrentMonth ? "text-zinc-600" : "text-zinc-600"}`}
+                className={`block sm:inline sm:ml-2 text-[10px] font-normal ${isCurrentMonth ? "text-zinc-400" : "text-zinc-600"}`}
               >
                 {entries.length} {entries.length === 1 ? "incasso" : "incassi"}
               </span>
@@ -526,10 +526,10 @@ function MonthPanel({
         >
           <div className="grid grid-cols-1 lg:grid-cols-3">
             {/* ── Left: entries + add form ── */}
-            <div className="lg:col-span-2 p-5 border-b lg:border-b-0 lg:border-r border-zinc-100">
+            <div className="lg:col-span-2 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-zinc-100">
               {/* Add form */}
               <div className="flex gap-2 mb-5">
-                <div className="relative flex items-center flex-shrink-0">
+                <div className="relative flex items-center w-20 sm:w-28 flex-shrink-0">
                   <span className="text-xs text-zinc-600 font-mono absolute left-0">
                     €
                   </span>
@@ -540,7 +540,7 @@ function MonthPanel({
                     onChange={(e) => setAddAmount(e.target.value)}
                     onKeyDown={handleAddKeyDown}
                     placeholder="0"
-                    className="w-28 pl-3.5 text-sm font-mono border-b border-zinc-300 bg-transparent py-2 focus:outline-none focus:border-zinc-700"
+                    className="w-full pl-3.5 text-base sm:text-sm font-mono border-b border-zinc-300 bg-transparent py-2 focus:outline-none focus:border-zinc-700"
                     aria-label="Importo incasso"
                   />
                 </div>
@@ -550,13 +550,13 @@ function MonthPanel({
                   onChange={(e) => setAddLabel(e.target.value)}
                   onKeyDown={handleAddKeyDown}
                   placeholder="Descrizione (opzionale)"
-                  className="flex-1 min-w-0 text-xs border-b border-zinc-200 bg-transparent py-2 focus:outline-none focus:border-zinc-500 text-zinc-600"
+                  className="flex-1 min-w-0 text-base sm:text-xs border-b border-zinc-200 bg-transparent py-2 focus:outline-none focus:border-zinc-500 text-zinc-600"
                   aria-label="Descrizione incasso"
                 />
                 <button
                   onClick={handleAdd}
                   disabled={!parseAmount(addAmount)}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-zinc-950 text-white text-xs font-bold uppercase tracking-editorial hover:bg-zinc-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed flex-shrink-0"
+                  className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-zinc-950 text-white text-xs font-bold uppercase tracking-editorial hover:bg-zinc-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed flex-shrink-0"
                   aria-label="Aggiungi incasso"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -596,7 +596,7 @@ function MonthPanel({
             </div>
 
             {/* ── Right: monthly summary ── */}
-            <div className="p-5 space-y-4">
+            <div className="p-4 sm:p-5 space-y-3 sm:space-y-4">
               <p className="text-[10px] uppercase tracking-editorial font-semibold text-zinc-600">
                 Riepilogo {monthName}
               </p>
@@ -671,19 +671,25 @@ function MonthPanel({
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function GiornaleCalcolatore() {
-  const [profile, setProfile] = useState<GiornaleProfile>(DEFAULT_PROFILE);
-  const [entries, setEntries] = useState<GiornaleData>({});
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const initialProfile = useMemo(
+    () => (mounted ? readProfile() : DEFAULT_PROFILE),
+    [mounted],
+  );
+  const initialEntries = useMemo(() => (mounted ? readEntries() : {}), [mounted]);
+  const [editedProfile, setProfile] = useState<GiornaleProfile | null>(null);
+  const [editedEntries, setEntries] = useState<GiornaleData | null>(null);
+  const profile = editedProfile ?? initialProfile;
+  const entries = editedEntries ?? initialEntries;
   const [profileOpen, setProfileOpen] = useState(false);
-  const [expandedMonths, setExpandedMonths] = useState<Set<number>>(new Set());
+  const [toggledMonths, setExpandedMonths] = useState<Set<number> | null>(null);
 
   const currentMonth = new Date().getMonth() + 1;
-
-  // Defer localStorage reads to avoid SSR/client hydration mismatch
-  useEffect(() => {
-    setProfile(readProfile());
-    setEntries(readEntries());
-    setExpandedMonths(new Set([new Date().getMonth() + 1]));
-  }, []);
+  const expandedMonths = toggledMonths ?? new Set(mounted ? [currentMonth] : []);
 
   function handleProfileChange(updates: Partial<GiornaleProfile>) {
     const next = { ...profile, ...updates };
@@ -700,7 +706,7 @@ export default function GiornaleCalcolatore() {
 
   function toggleMonth(month: number) {
     setExpandedMonths((prev) => {
-      const next = new Set(prev);
+      const next = new Set(prev ?? expandedMonths);
       if (next.has(month)) next.delete(month);
       else next.add(month);
       return next;
@@ -742,6 +748,7 @@ export default function GiornaleCalcolatore() {
 
         {/* Profile drawer */}
         <ProfileDrawer
+          key={mounted ? "loaded" : "loading"}
           profile={profile}
           isOpen={profileOpen}
           onToggle={() => setProfileOpen((o) => !o)}

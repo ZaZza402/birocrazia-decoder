@@ -11,7 +11,7 @@ import {
 } from "@/lib/ricevuta-utils";
 
 const fieldClass =
-  "mt-2 w-full border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-950 focus:outline-none focus:ring-2 focus:ring-red-600";
+  "mt-2 w-full min-w-0 border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-950 focus:outline-none focus:ring-2 focus:ring-red-600";
 const labelClass = "block text-sm font-semibold text-zinc-800";
 
 export default function RicevutaPageClient() {
@@ -104,7 +104,7 @@ export default function RicevutaPageClient() {
   }
 
   return (
-    <main className="min-h-screen bg-stone-50 px-4 pb-16 pt-24 sm:px-6">
+    <main className="min-h-screen bg-stone-50 px-4 pb-16 pt-20 sm:px-6 sm:pt-24">
       <div className="mx-auto max-w-6xl">
         <header className="mb-5">
           <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
@@ -124,12 +124,12 @@ export default function RicevutaPageClient() {
             setDownload(null);
             setError("");
           }}
-          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"
+          className="grid items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"
         >
-          <div className="space-y-6">
-            <section className="border border-zinc-200 bg-white p-5 sm:p-7">
+          <div className="space-y-4 sm:space-y-6">
+            <section className="border border-zinc-200 bg-white p-4 sm:p-7">
               <h2 className="text-xl font-bold text-zinc-950">Dati della ricevuta</h2>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:mt-5 sm:gap-5 sm:grid-cols-2">
                 <label className={labelClass}>
                   Numero ricevuta
                   <input className={fieldClass} value={number} onChange={(e) => setNumber(e.target.value)} maxLength={30} required />
@@ -155,9 +155,9 @@ export default function RicevutaPageClient() {
               </div>
             </section>
 
-            <section className="border border-zinc-200 bg-white p-5 sm:p-7">
+            <section className="border border-zinc-200 bg-white p-4 sm:p-7">
               <h2 className="text-xl font-bold text-zinc-950">Compenso e ritenuta</h2>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:mt-5 sm:gap-5 sm:grid-cols-2">
                 <label className={labelClass}>
                   Compenso lordo (€)
                   <input className={fieldClass} inputMode="decimal" placeholder="Es. 500,00" value={gross} onChange={(e) => setGross(e.target.value)} required />
@@ -168,20 +168,20 @@ export default function RicevutaPageClient() {
                   <input className={fieldClass} inputMode="decimal" placeholder="Es. 0" value={previous} onChange={(e) => setPrevious(e.target.value)} required />
                 </label>
               </div>
-              <fieldset className="mt-6">
+              <fieldset className="mt-4 sm:mt-6">
                 <legend className="text-sm font-semibold text-zinc-800">Il committente applica la ritenuta d&apos;acconto?</legend>
                 <p className="mt-1 text-sm leading-relaxed text-zinc-600">
                   In genere la applica un committente sostituto d&apos;imposta; un privato normalmente no. Se hai dubbi, chiedi al committente o a un professionista.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-5 text-sm text-zinc-800">
-                  <label className="flex items-center gap-2"><input type="radio" name="withholding" value="yes" checked={withholding === "yes"} onChange={() => setWithholding("yes")} required /> Sì, 20%</label>
-                  <label className="flex items-center gap-2"><input type="radio" name="withholding" value="no" checked={withholding === "no"} onChange={() => setWithholding("no")} /> No</label>
+                  <label className="flex min-h-11 sm:min-h-0 items-center gap-2"><input type="radio" name="withholding" value="yes" checked={withholding === "yes"} onChange={() => setWithholding("yes")} required /> Sì, 20%</label>
+                  <label className="flex min-h-11 sm:min-h-0 items-center gap-2"><input type="radio" name="withholding" value="no" checked={withholding === "no"} onChange={() => setWithholding("no")} /> No</label>
                 </div>
               </fieldset>
             </section>
           </div>
 
-          <aside className="border border-zinc-200 bg-white p-5 sm:p-6 lg:sticky lg:top-24">
+          <aside className="border border-zinc-200 bg-white p-4 sm:p-6 lg:sticky lg:top-24">
             <h2 className="text-xl font-bold text-zinc-950">Riepilogo</h2>
             {totals && grossCents !== null ? (
               <div className="mt-5 space-y-3 text-sm text-zinc-700">

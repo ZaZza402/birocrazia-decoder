@@ -52,7 +52,7 @@ export default function ToolInfo({ tool }: { tool: ToolInfoId }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={`Info: ${info.title}`}
-        className={`fixed right-0 top-1/3 z-40 border border-r-0 border-zinc-950 bg-zinc-950 px-1.5 py-4 text-[11px] font-bold uppercase tracking-[0.3em] text-white transition-[transform,background-color] hover:bg-red-600 hover:border-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 md:px-2 md:py-5 md:text-xs ${
+        className={`fixed right-0 top-1/4 z-40 min-w-8 rounded-l-md border border-r-0 border-zinc-950 bg-zinc-950 px-1 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-[transform,background-color] hover:bg-red-600 hover:border-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 md:px-1.5 md:py-4 md:text-[11px] ${
           open ? "translate-x-full" : ""
         }`}
         style={{ writingMode: "vertical-rl" }}

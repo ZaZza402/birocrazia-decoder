@@ -108,7 +108,8 @@ export default function PrivacyPage() {
             <p className="text-sm text-zinc-600 leading-relaxed">
               Usiamo il <strong className="text-zinc-900">Local Storage</strong>{" "}
               del browser per salvare dati e preferenze locali, ad esempio
-              quelli del Tax Cliff Monitor e la chiusura del banner. Puoi
+              quelli del Tax Cliff Monitor, la chiusura del banner e la
+              preferenza di visualizzazione della proposta nel simulatore. Puoi
               eliminarli dalle impostazioni del browser. Il sito carica anche
               Google Analytics, che può raccogliere dati di navigazione e URL,
               inclusi gli eventuali parametri dei calcoli, e utilizzare cookie.

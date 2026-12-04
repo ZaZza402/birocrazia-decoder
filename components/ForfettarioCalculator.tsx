@@ -9,7 +9,7 @@ import React, {
 } from "react";
 import dynamic from "next/dynamic";
 import * as SliderPrimitive from "@radix-ui/react-slider";
-import { AlertTriangle, Loader2, FileText, Share2 } from "lucide-react";
+import { AlertTriangle, Loader2, FileText, Share2, X } from "lucide-react";
 import { ForfettarioReport } from "@/components/ForfettarioReport";
 
 import AtecoCombobox from "@/components/AtecoCombobox";
@@ -49,6 +49,18 @@ interface InitialInputs {
 interface DownloadNotice {
   url: string;
   fileName: string;
+}
+
+const PROPOSAL_STORAGE_KEY = "burzero_proposal_2027";
+
+function getProposalPreference(): "open" | "collapsed" | "unavailable" {
+  try {
+    return localStorage.getItem(PROPOSAL_STORAGE_KEY) === "collapsed"
+      ? "collapsed"
+      : "open";
+  } catch {
+    return "unavailable";
+  }
 }
 
 function parseLooseNumber(raw: string): number | null {
@@ -121,6 +133,14 @@ export default function ForfettarioCalculator({
   const didMount = useRef(false);
   const urlSyncReady = useRef(true);
   const [copied, setCopied] = useState(false);
+  const proposalPreference = useSyncExternalStore(
+    () => () => {},
+    getProposalPreference,
+    () => "open",
+  );
+  const [proposalChoice, setProposalChoice] = useState<boolean | null>(null);
+  const [proposalStorageError, setProposalStorageError] = useState(false);
+  const proposalOpen = proposalChoice ?? (proposalPreference !== "collapsed");
   const [downloadNotice, setDownloadNotice] = useState<DownloadNotice | null>(
     null,
   );
@@ -308,6 +328,18 @@ export default function ForfettarioCalculator({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const toggleProposal = () => {
+    const next = !proposalOpen;
+    setProposalChoice(next);
+    try {
+      localStorage.setItem(PROPOSAL_STORAGE_KEY, next ? "open" : "collapsed");
+      setProposalStorageError(false);
+    } catch (error) {
+      console.error("Impossibile salvare la preferenza sulla proposta:", error);
+      setProposalStorageError(true);
+    }
+  };
+
   const forfettarioWins = comparison.difference > 0;
   const isOverCliff = inputs.expectedRevenue > FORFETTARIO_EXIT_CLIFF;
   const allWarnings = [
@@ -342,32 +374,60 @@ export default function ForfettarioCalculator({
           </p>
         </div>
 
-        <aside className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-zinc-800">
-          <strong>Proposta per il 2027:</strong> il disegno di legge di bilancio
-          prevede una soglia di €100.000 per il forfettario ai fini delle
-          imposte sui redditi, con soglie IVA distinte. È ancora in esame e può
-          cambiare; questa simulazione applica solo le regole 2026.{" "}
-          <a
-            href="https://www.camera.it/leg19/126?ancora&idDocumento=3174-bis&leg=19"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold underline underline-offset-2"
-          >
-            Stato del disegno di legge
-          </a>
-          {" "}(verificato il 4 dicembre 2026).
+        <aside className="mb-4 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-zinc-800 sm:mb-6">
+          <div className="flex items-start gap-2">
+            {proposalOpen && (
+              <p className="min-w-0 flex-1">
+                <strong>Proposta per il 2027:</strong> il disegno di legge di bilancio
+                prevede una soglia di €100.000 per il forfettario ai fini delle
+                imposte sui redditi, con soglie IVA distinte. È ancora in esame e può
+                cambiare; questa simulazione applica solo le regole 2026.{" "}
+                <a
+                  href="https://www.camera.it/leg19/126?ancora&idDocumento=3174-bis&leg=19"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline underline-offset-2"
+                >
+                  Stato del disegno di legge
+                </a>
+                {" "}(verificato il 4 dicembre 2026).
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={toggleProposal}
+              aria-expanded={proposalOpen}
+              aria-label={proposalOpen ? "Riduci proposta per il 2027" : undefined}
+              className={
+                proposalOpen
+                  ? "-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center text-zinc-700 hover:text-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700"
+                  : "min-h-10 text-left font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700"
+              }
+            >
+              {proposalOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                "Mostra proposta per il 2027"
+              )}
+            </button>
+          </div>
+          {(proposalStorageError || proposalPreference === "unavailable") && (
+            <p role="status" className="mt-2 text-xs text-amber-900">
+              Non è possibile salvare questa preferenza nel browser.
+            </p>
+          )}
         </aside>
 
         {/* ── MAIN GRID ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
           {/* ── LEFT: INPUTS ── */}
-          <div className="lg:col-span-4 space-y-5">
-            <div className="bg-white border border-zinc-200 p-6">
+          <div className="lg:col-span-4 space-y-4 sm:space-y-5">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
               <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-5">
                 Configurazione Fiscale
               </p>
 
-              <div className="space-y-5">
+              <div className="space-y-4 sm:space-y-5">
                 {/* ATECO */}
                 <div>
                   <label className="block text-xs font-semibold text-zinc-500 uppercase tracking-editorial mb-1.5">
@@ -587,14 +647,14 @@ export default function ForfettarioCalculator({
           </div>
 
           {/* ── RIGHT: RESULTS ── */}
-          <div className="lg:col-span-8 space-y-5">
+          <div className="lg:col-span-8 min-w-0 space-y-4 sm:space-y-5">
             {/* SLIDER */}
-            <div className="bg-white border border-zinc-200 p-6">
-              <div className="flex justify-between items-baseline mb-6">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-5 sm:mb-6">
                 <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600">
                   Fatturato Annuo Previsto
                 </p>
-                <span className="text-5xl font-black font-mono tabular text-zinc-950 leading-none">
+                <span className="text-4xl sm:text-5xl font-black font-mono tabular text-zinc-950 leading-none">
                   {formatCurrency(inputs.expectedRevenue || 0)}
                 </span>
               </div>
@@ -623,7 +683,7 @@ export default function ForfettarioCalculator({
                 />
               </SliderPrimitive.Root>
 
-              <div className="flex justify-between text-xs font-semibold text-zinc-600 mt-3">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:justify-between text-xs font-semibold text-zinc-600 mt-3">
                 <span>€20k</span>
                 <span className="text-amber-600">
                   €{FORFETTARIO_ENTRY_LIMIT.toLocaleString("it-IT")} limite
@@ -655,7 +715,7 @@ export default function ForfettarioCalculator({
             </div>
 
             {/* CHART */}
-            <div className="bg-white border border-zinc-200 p-6">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
               <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-4">
                 Netto Disponibile - Proiezione €30k → €120k
               </p>
@@ -667,7 +727,7 @@ export default function ForfettarioCalculator({
 
             {/* ── VERDICT - THE ANCHOR ── */}
             <div
-              className={`border-l-4 ${forfettarioWins ? "border-l-zinc-950 bg-white" : isOverCliff ? "border-l-red-600 bg-red-50" : "border-l-red-600 bg-white"} border border-zinc-200 p-6`}
+              className={`border-l-4 ${forfettarioWins ? "border-l-zinc-950 bg-white" : isOverCliff ? "border-l-red-600 bg-red-50" : "border-l-red-600 bg-white"} border border-zinc-200 p-4 sm:p-6`}
             >
               {isOverCliff ? (
                 <div>
@@ -689,7 +749,7 @@ export default function ForfettarioCalculator({
                           ? "Forfettario - Regime Consigliato"
                           : "Ordinario - Regime Consigliato"}
                       </p>
-                      <p className="text-5xl font-black font-mono tabular text-zinc-950 leading-none">
+                      <p className="text-4xl sm:text-5xl font-black font-mono tabular text-zinc-950 leading-none break-words">
                         {formatCurrency(
                           forfettarioWins
                             ? comparison.forfettario.netIncome

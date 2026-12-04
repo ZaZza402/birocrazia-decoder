@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { GIORNALE_ENTRIES_KEY } from "@/lib/giornale-utils";
@@ -74,24 +74,30 @@ function readGiornaleMonths(): Set<number> {
 }
 
 export default function CliffTracker() {
-  const [months, setMonths] = useState<Record<number, number | undefined>>({});
-  const [inputVals, setInputVals] = useState<Record<number, string>>(() => {
-    const empty: Record<number, string> = {};
-    for (let m = 1; m <= 12; m++) empty[m] = "";
-    return empty;
-  });
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const storedMonths = useMemo(
+    () => (mounted ? readStoredMonths() : {}),
+    [mounted],
+  );
+  const initialInputVals = useMemo(
+    () => buildInitialInputVals(storedMonths),
+    [storedMonths],
+  );
+  const [editedMonths, setMonths] = useState<Record<number, number | undefined> | null>(null);
+  const [editedInputVals, setInputVals] = useState<Record<number, string> | null>(null);
+  const months = editedMonths ?? storedMonths;
+  const inputVals = editedInputVals ?? initialInputVals;
 
   const currentMonth = new Date().getMonth() + 1;
-  const [giornaleMonths, setGiornaleMonths] = useState<Set<number>>(new Set());
+  const giornaleMonths = useMemo(
+    () => (mounted ? readGiornaleMonths() : new Set<number>()),
+    [mounted],
+  );
   const [warnedMonth, setWarnedMonth] = useState<number | null>(null);
-
-  // Defer localStorage reads to avoid SSR/client hydration mismatch
-  useEffect(() => {
-    const stored = readStoredMonths();
-    setMonths(stored);
-    setInputVals(buildInitialInputVals(stored));
-    setGiornaleMonths(readGiornaleMonths());
-  }, []);
 
   const persist = (newMonths: Record<number, number | undefined>) => {
     const toSave: Record<number, number> = {};
@@ -111,7 +117,7 @@ export default function CliffTracker() {
   };
 
   const updateMonth = (m: number, raw: string) => {
-    setInputVals((prev) => ({ ...prev, [m]: raw }));
+    setInputVals((prev) => ({ ...(prev ?? initialInputVals), [m]: raw }));
     const trimmed = raw.trim().replace(",", ".");
     const num = parseFloat(trimmed);
     const val = trimmed === "" ? undefined : Math.max(0, isNaN(num) ? 0 : num);
@@ -179,16 +185,16 @@ export default function CliffTracker() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* ── LEFT PANEL ── */}
-          <div className="lg:col-span-1 space-y-5">
+          <div className="lg:col-span-1 space-y-3 sm:space-y-5">
             {/* YTD Total */}
-            <div className="bg-white border border-zinc-200 p-6">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
               <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-2">
                 Fatturato {TAX_YEAR}
               </p>
               <p
-                className={`text-5xl font-black font-mono tabular leading-none ${statusColor}`}
+                className={`text-4xl sm:text-5xl font-black font-mono tabular leading-none break-words ${statusColor}`}
               >
                 {formatCurrency(total)}
               </p>
@@ -198,8 +204,8 @@ export default function CliffTracker() {
             </div>
 
             {/* Progress bar */}
-            <div className="bg-white border border-zinc-200 p-6">
-              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-4">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
+              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-3 sm:mb-4">
                 Avanzamento verso €{CLIFF.toLocaleString("it-IT")}
               </p>
               <div className="relative h-3 bg-zinc-100 overflow-hidden">
@@ -226,7 +232,7 @@ export default function CliffTracker() {
                   €{CLIFF.toLocaleString("it-IT")}
                 </span>
               </div>
-              <div className="mt-4 pt-4 border-t border-zinc-100">
+              <div className="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-zinc-100">
                 <p className="text-2xl font-black font-mono tabular text-zinc-950">
                   {formatCurrency(Math.max(0, CLIFF - total))}
                 </p>
@@ -242,7 +248,7 @@ export default function CliffTracker() {
 
             {/* Projection - show when at least 2 months entered */}
             {enteredCount >= 2 && (
-              <div className="bg-white border border-zinc-200 p-6">
+              <div className="bg-white border border-zinc-200 p-4 sm:p-6">
                 <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
                   Proiezione Fine Anno
                 </p>
@@ -281,7 +287,7 @@ export default function CliffTracker() {
             {/* CTA to simulator */}
             <Link
               href={`/calcolatori/forfettario?rev=${clampRev(total)}`}
-              className="block bg-zinc-950 hover:bg-zinc-800 text-white p-5 transition-colors"
+              className="block bg-zinc-950 hover:bg-zinc-800 text-white p-4 sm:p-5 transition-colors"
             >
               <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-1">
                 Simulatore Fiscale
@@ -292,7 +298,7 @@ export default function CliffTracker() {
             </Link>
 
             {/* Privacy note */}
-            <div className="flex items-start gap-2 border border-zinc-200 bg-zinc-50 p-4">
+            <div className="flex items-start gap-2 border border-zinc-200 bg-zinc-50 p-3 sm:p-4">
               <Lock className="w-3.5 h-3.5 text-zinc-600 mt-0.5 flex-shrink-0" />
               <p className="text-[11px] text-zinc-600 leading-relaxed">
                 I tuoi dati rimangono solo nel tuo browser - nessun server,
@@ -303,11 +309,11 @@ export default function CliffTracker() {
 
           {/* ── RIGHT: MONTHLY GRID ── */}
           <div className="lg:col-span-2">
-            <div className="bg-white border border-zinc-200 p-6">
-              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-5">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-6">
+              <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-4 sm:mb-5">
                 Fatturato Mensile - {TAX_YEAR}
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                 {MONTHS_IT.map((name, idx) => {
                   const m = idx + 1;
                   const isCurrent = m === currentMonth;
@@ -317,7 +323,7 @@ export default function CliffTracker() {
                   return (
                     <div
                       key={m}
-                      className={`relative border p-3 transition-colors ${
+                      className={`relative min-w-0 border p-2.5 sm:p-3 transition-colors ${
                         isCurrent
                           ? "border-zinc-950 bg-zinc-950/[0.03]"
                           : "border-zinc-200 hover:border-zinc-300"
@@ -361,13 +367,13 @@ export default function CliffTracker() {
                             );
                             if (!isNaN(num)) {
                               setInputVals((prev) => ({
-                                ...prev,
+                                ...(prev ?? initialInputVals),
                                 [m]: String(num),
                               }));
                             }
                           }}
                           placeholder="0"
-                          className={`flex-1 min-w-0 py-1 border-b bg-transparent text-sm font-mono tabular focus:outline-none ${
+                          className={`flex-1 min-w-0 py-1 border-b bg-transparent text-base sm:text-sm font-mono tabular focus:outline-none ${
                             isCurrent
                               ? "border-zinc-700 text-zinc-950"
                               : "border-zinc-200 text-zinc-600"
@@ -398,7 +404,7 @@ export default function CliffTracker() {
 
               {/* Running total */}
               {enteredCount > 0 && (
-                <div className="mt-5 pt-4 border-t border-zinc-100 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-zinc-100 flex flex-wrap gap-2 items-center justify-between">
                   <span className="text-xs font-semibold text-zinc-600 uppercase tracking-editorial">
                     Totale inserito
                   </span>

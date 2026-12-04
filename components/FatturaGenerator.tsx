@@ -491,11 +491,11 @@ export default function FatturaGenerator() {
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* ── FROM / TO / LOGO ─────────────────────────────── */}
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
               {/* From */}
-              <div className="bg-white border border-zinc-200 p-5">
+              <div className="bg-white border border-zinc-200 p-4 sm:p-5">
                 <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
                   Da (il tuo profilo)
                 </label>
@@ -506,12 +506,12 @@ export default function FatturaGenerator() {
                     "Ragione Sociale / Nome\nPartita IVA / CF\nIndirizzo\nCodice SDI / PEC"
                   }
                   rows={5}
-                  className="w-full text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
+                  className="h-24 md:h-auto w-full text-base md:text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
                 />
               </div>
 
               {/* To */}
-              <div className="bg-white border border-zinc-200 p-5">
+              <div className="bg-white border border-zinc-200 p-4 sm:p-5">
                 <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
                   A (cliente)
                 </label>
@@ -522,13 +522,13 @@ export default function FatturaGenerator() {
                     "Ragione Sociale / Nome\nPartita IVA / CF\nIndirizzo\nCodice SDI / PEC"
                   }
                   rows={5}
-                  className="w-full text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
+                  className="h-24 md:h-auto w-full text-base md:text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
                 />
               </div>
             </div>
 
             {/* Logo upload */}
-            <div className="bg-white border border-zinc-200 p-5">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-5">
               <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
                 Logo (opzionale - JPG, PNG, max 5MB)
               </label>
@@ -554,7 +554,7 @@ export default function FatturaGenerator() {
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`flex flex-col items-center justify-center gap-2 cursor-pointer border-2 border-dashed transition-colors h-24 ${
+                  className={`flex flex-col items-center justify-center gap-2 cursor-pointer border-2 border-dashed transition-colors h-16 sm:h-24 ${
                     isDragging
                       ? "border-zinc-950 bg-zinc-50"
                       : "border-zinc-200 hover:border-zinc-400"
@@ -579,8 +579,8 @@ export default function FatturaGenerator() {
             </div>
 
             {/* ── INVOICE META ─────────────────────────────────── */}
-            <div className="bg-white border border-zinc-200 p-5">
-              <div className="flex items-center justify-between mb-4">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-5">
+              <div className="flex flex-wrap gap-2 items-center justify-between mb-4">
                 <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600">
                   Dati documento
                 </label>
@@ -608,8 +608,8 @@ export default function FatturaGenerator() {
                   </button>
                 </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <p className="text-[9px] uppercase tracking-editorial text-zinc-600 mb-1.5">
                     N. Documento
                   </p>
@@ -620,7 +620,7 @@ export default function FatturaGenerator() {
                     className="w-full border border-zinc-200 px-2.5 py-2 text-sm font-bold text-zinc-800 focus:outline-none focus:border-zinc-400"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[9px] uppercase tracking-editorial text-zinc-600 mb-1.5">
                     Valuta
                   </p>
@@ -636,7 +636,7 @@ export default function FatturaGenerator() {
                     ))}
                   </select>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[9px] uppercase tracking-editorial text-zinc-600 mb-1.5">
                     Data fattura
                   </p>
@@ -644,10 +644,10 @@ export default function FatturaGenerator() {
                     type="date"
                     value={invoiceDate}
                     onChange={(e) => setInvoiceDate(e.target.value)}
-                    className="w-full border border-zinc-200 px-2.5 py-2 text-sm text-zinc-800 focus:outline-none focus:border-zinc-400"
+                    className="w-full min-w-0 border border-zinc-200 px-2.5 py-2 text-base sm:text-sm text-zinc-800 focus:outline-none focus:border-zinc-400"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[9px] uppercase tracking-editorial text-zinc-600 mb-1.5">
                     Scadenza
                   </p>
@@ -655,7 +655,7 @@ export default function FatturaGenerator() {
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full border border-zinc-200 px-2.5 py-2 text-sm text-zinc-800 focus:outline-none focus:border-zinc-400"
+                    className="w-full min-w-0 border border-zinc-200 px-2.5 py-2 text-base sm:text-sm text-zinc-800 focus:outline-none focus:border-zinc-400"
                   />
                 </div>
               </div>
@@ -706,7 +706,7 @@ export default function FatturaGenerator() {
                           updateItem(idx, "description", e.target.value)
                         }
                         placeholder="Descrizione prestazione..."
-                        className="w-full border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400"
+                        className="w-full border border-zinc-200 px-3 py-2.5 text-base text-zinc-800 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-400"
                       />
                     </div>
 
@@ -736,7 +736,7 @@ export default function FatturaGenerator() {
                           }
                           onBlur={() => clearItemNumericDraft(idx, "quantity")}
                           placeholder="0"
-                          className="w-full border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-zinc-400"
+                          className="w-full min-w-0 border border-zinc-200 px-3 py-2.5 text-base text-zinc-800 focus:outline-none focus:border-zinc-400"
                         />
                       </div>
                       <div>
@@ -748,7 +748,7 @@ export default function FatturaGenerator() {
                           onChange={(e) =>
                             updateItem(idx, "unit", e.target.value)
                           }
-                          className="w-full border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 bg-white focus:outline-none focus:border-zinc-400"
+                          className="w-full min-w-0 border border-zinc-200 px-3 py-2.5 text-base text-zinc-800 bg-white focus:outline-none focus:border-zinc-400"
                         >
                           {UNITS.map((u) => (
                             <option key={u} value={u}>
@@ -788,7 +788,7 @@ export default function FatturaGenerator() {
                             }
                             onBlur={() => clearItemNumericDraft(idx, "price")}
                             placeholder="0"
-                            className="w-full text-sm text-zinc-800 focus:outline-none"
+                            className="w-full min-w-0 text-base text-zinc-800 focus:outline-none"
                           />
                         </div>
                       </div>
@@ -818,7 +818,7 @@ export default function FatturaGenerator() {
                           }
                           onBlur={() => clearItemNumericDraft(idx, "discount")}
                           placeholder="0"
-                          className="w-full border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-zinc-400"
+                          className="w-full min-w-0 border border-zinc-200 px-3 py-2.5 text-base text-zinc-800 focus:outline-none focus:border-zinc-400"
                         />
                       </div>
                     </div>
@@ -987,7 +987,7 @@ export default function FatturaGenerator() {
             </div>
 
             {/* ── ITALIAN TOGGLES ──────────────────────────────── */}
-            <div className="bg-white border border-zinc-200 p-5">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-5">
               <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 mb-4">
                 Opzioni fiscali italiane
               </label>
@@ -1105,8 +1105,8 @@ export default function FatturaGenerator() {
             </div>
 
             {/* ── NOTES / BANK ─────────────────────────────────── */}
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white border border-zinc-200 p-5">
+            <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+              <div className="bg-white border border-zinc-200 p-4 sm:p-5">
                 <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
                   Note aggiuntive
                 </label>
@@ -1115,10 +1115,10 @@ export default function FatturaGenerator() {
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Eventuali condizioni, riferimenti ordine, ecc."
                   rows={4}
-                  className="w-full text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
+                  className="w-full text-base md:text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
                 />
               </div>
-              <div className="bg-white border border-zinc-200 p-5">
+              <div className="bg-white border border-zinc-200 p-4 sm:p-5">
                 <label className="block text-[10px] uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
                   Coordinate bancarie
                 </label>
@@ -1129,16 +1129,16 @@ export default function FatturaGenerator() {
                     "IBAN: IT00 X000 0000 0000 0000 0000 000\nBIC/SWIFT: XXXXXXXX\nBanca: Nome Istituto"
                   }
                   rows={4}
-                  className="w-full text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
+                  className="w-full text-base md:text-sm text-zinc-800 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
                 />
               </div>
             </div>
 
             {/* ── TOTALS SUMMARY + DOWNLOAD ────────────────────── */}
-            <div className="bg-white border border-zinc-200 p-5">
+            <div className="bg-white border border-zinc-200 p-4 sm:p-5">
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
                 {/* Totals */}
-                <div className="space-y-1.5 min-w-[220px]">
+                <div className="space-y-1.5 min-w-0 sm:min-w-[220px]">
                   <div className="flex justify-between text-sm">
                     <span className="text-zinc-500">Imponibile</span>
                     <span className="font-bold text-zinc-800">
