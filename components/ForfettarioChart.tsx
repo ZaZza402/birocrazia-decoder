@@ -89,7 +89,7 @@ export default function ForfettarioChart({
       <div className="w-full" style={{ height: `${chartHeight}px` }}>
         <ResponsiveContainer
           width="100%"
-          height="100%"
+          height={chartHeight}
           onResize={(w) => setChartWidth(w)}
         >
           <AreaChart
