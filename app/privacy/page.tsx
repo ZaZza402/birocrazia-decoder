@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | BurZero",
-  description: "Informativa Privacy - Local-First, Zero Tracking",
+  description: "Informativa Privacy - dati locali e navigazione su BurZero",
   alternates: {
     canonical: "/privacy",
   },
@@ -23,8 +23,8 @@ export default function PrivacyPage() {
             I tuoi dati restano tuoi
           </h1>
           <p className="mt-3 text-base text-zinc-500 max-w-xl">
-            BurZero non raccoglie, non trasmette e non conserva alcun dato
-            fiscale. Tutto viene elaborato localmente nel tuo browser.
+            Gli strumenti elaborano i calcoli nel browser. Il sito utilizza
+            Google Analytics e alcuni dati possono comparire negli URL.
           </p>
         </div>
 
@@ -34,9 +34,9 @@ export default function PrivacyPage() {
             In breve
           </p>
           <p className="text-sm text-zinc-700 leading-relaxed">
-            I tuoi dati fiscali (fatturato, spese, ATECO, ecc.) non escono mai
-            dal tuo dispositivo. Non abbiamo server che li archiviano. Non
-            esistono account, registrazioni o profilazioni.
+            Alcuni strumenti salvano i dati sul dispositivo. Il simulatore può
+            includere fatturato, spese e altri valori nell&apos;URL: questi
+            possono essere trasmessi al server e ai servizi di analisi.
           </p>
         </div>
 
@@ -76,12 +76,12 @@ export default function PrivacyPage() {
                   Dati inseriti dall&apos;utente
                 </p>
                 <p className="text-sm text-zinc-600 leading-relaxed">
-                  Tutti i dati fiscali (fatturato, spese, codice ATECO, ecc.)
-                  vengono elaborati{" "}
+                  I calcoli vengono elaborati{" "}
                   <strong className="text-zinc-900">
-                    esclusivamente nel browser
+                    nel browser
                   </strong>
-                  . Non vengono mai inviati a server esterni.
+                  . Il simulatore può riportare i valori nell&apos;URL; fai
+                  attenzione prima di condividere il link.
                 </p>
               </div>
               <div className="bg-white border border-zinc-200 p-4">
@@ -89,9 +89,9 @@ export default function PrivacyPage() {
                   Dati tecnici
                 </p>
                 <p className="text-sm text-zinc-600 leading-relaxed">
-                  Il provider di hosting (Vercel) raccoglie log tecnici anonimi
-                  (indirizzi IP) per fini di sicurezza e diagnostica. Questi
-                  dati non includono informazioni personali identificabili.
+                  Il provider di hosting (Vercel) può trattare dati tecnici,
+                  inclusi indirizzi IP e URL richiesti, per sicurezza e
+                  diagnostica.
                 </p>
               </div>
             </div>
@@ -107,10 +107,13 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
               Usiamo il <strong className="text-zinc-900">Local Storage</strong>{" "}
-              del browser esclusivamente per salvare preferenze locali (es. dati
-              del Tax Cliff Monitor, consenso cookie banner). Questi dati non ci
-              sono accessibili e puoi eliminarli cancellando la cache del
-              browser in qualsiasi momento.
+              del browser per salvare dati e preferenze locali, ad esempio
+              quelli del Tax Cliff Monitor e la chiusura del banner. Puoi
+              eliminarli dalle impostazioni del browser. Il sito carica anche
+              Google Analytics, che può raccogliere dati di navigazione e URL,
+              inclusi gli eventuali parametri dei calcoli, e utilizzare cookie.
+              Il pulsante &quot;Ho capito&quot; chiude il banner: non gestisce
+              il consenso a Google Analytics.
             </p>
           </section>
 
@@ -123,10 +126,9 @@ export default function PrivacyPage() {
               I Tuoi Diritti
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Non conserviamo i tuoi dati personali sui nostri server, quindi
-              non possiamo modificarli o cancellarli a richiesta - semplicemente
-              non esistono da noi. Puoi eliminarli in autonomia cancellando i
-              dati del sito nelle impostazioni del browser.
+              Puoi eliminare i dati salvati localmente dalle impostazioni del
+              browser. Per richieste relative al trattamento dei dati, contatta
+              il titolare all&apos;indirizzo indicato sopra.
             </p>
           </section>
 
@@ -137,9 +139,8 @@ export default function PrivacyPage() {
             </p>
             <h2 className="text-xl font-black text-zinc-950 mb-3">Sicurezza</h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Tutto il codice viene eseguito in modalit&agrave; client-side
-              (JavaScript nel browser). Non esistono sistemi di account,
-              autenticazione o archiviazione di dati di pagamento.
+              I calcoli sono eseguiti nel browser. Non esistono sistemi di
+              account, autenticazione o archiviazione di dati di pagamento.
             </p>
           </section>
 
@@ -159,7 +160,7 @@ export default function PrivacyPage() {
 
         {/* â”€â”€ FOOTER ROW â”€â”€ */}
         <div className="mt-8 pt-6 border-t border-zinc-200 flex items-center justify-between gap-4">
-          <p className="text-xs text-zinc-600">Ultima revisione: Marzo 2026</p>
+          <p className="text-xs text-zinc-600">Ultima revisione: Dicembre 2026</p>
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-editorial text-zinc-500 hover:text-zinc-950 transition-colors"

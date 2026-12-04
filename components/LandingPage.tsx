@@ -11,7 +11,7 @@ export default function LandingPage() {
     name: "BurZero - Simulatore Regime Forfettario",
     description:
       "Simulatore fiscale per calcolare la convenienza tra Regime Forfettario e Ordinario. Report PDF gratuito con confronto dettagliato.",
-    url: "https://www.bur0.click",
+    url: "https://burzero.alemstudio.it",
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web Browser",
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
@@ -188,20 +188,22 @@ export default function LandingPage() {
               </div>
               <div className="bg-stone-50 px-6 py-7">
                 <p className="text-sm font-black text-zinc-950 mb-2">
-                  Tutto resta sul tuo dispositivo.
+                  Dati e navigazione.
                 </p>
                 <p className="text-sm text-zinc-500 leading-relaxed">
-                  I numeri che inserisci non vanno da nessuna parte. Nessun
-                  server li vede. Nessun tracciamento.
+                  Alcuni strumenti salvano i dati nel browser. Il sito usa
+                  Google Analytics; gli URL condivisi possono contenere i dati
+                  della simulazione.
                 </p>
               </div>
               <div className="bg-stone-50 px-6 py-7">
                 <p className="text-sm font-black text-zinc-950 mb-2">
-                  Vuoi sparire? Cancella e basta.
+                  Gestisci i dati locali.
                 </p>
                 <p className="text-sm text-zinc-500 leading-relaxed">
-                  Svuota la cache o disinstalla l&apos;app e non rimane
-                  nient&apos;altro. Zero. Come se non fossi mai passato.
+                  Puoi eliminare i dati salvati nel browser dalle impostazioni
+                  del dispositivo. Per saperne di più, consulta l&apos;informativa
+                  privacy.
                 </p>
               </div>
             </div>

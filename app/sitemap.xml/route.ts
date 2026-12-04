@@ -3,7 +3,7 @@ import { SCENARIOS } from "@/lib/scenarios";
 
 export const dynamic = "force-dynamic";
 
-const BASE_URL = "https://www.bur0.click";
+const BASE_URL = "https://burzero.alemstudio.it";
 
 const STATIC_PAGES: Array<{
   path: string;
@@ -44,7 +44,7 @@ const STATIC_PAGES: Array<{
   },
   {
     path: "/calcolatori/ricevuta",
-    lastmod: "2026-03-27",
+    lastmod: "2026-12-04",
     changefreq: "monthly",
     priority: "0.7",
   },

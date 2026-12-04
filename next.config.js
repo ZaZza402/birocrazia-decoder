@@ -7,6 +7,14 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
+  async redirects() {
+    return ["bur0.click", "www.bur0.click"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host", value: host.replace(/\./g, "\\.") }],
+      destination: "https://burzero.alemstudio.it/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

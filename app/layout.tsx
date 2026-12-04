@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   authors: [{ name: "BurZero" }],
   creator: "BurZero",
   publisher: "BurZero",
-  metadataBase: new URL("https://www.bur0.click"),
+  metadataBase: new URL("https://burzero.alemstudio.it"),
   alternates: {
     canonical: "/",
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Conviene Forfettario o Ordinario? Simulatore 2026 | BurZero",
     description:
       "Scopri quanto risparmi con il Regime Forfettario vs Ordinario. Simulazione reale con i tuoi numeri, report PDF gratuito.",
-    url: "https://www.bur0.click",
+    url: "https://burzero.alemstudio.it",
     siteName: "BurZero",
     locale: "it_IT",
     type: "website",

@@ -56,7 +56,7 @@ const utilityTools: Tool[] = [
   {
     label: "Ricevi",
     title: "Prestazione Occasionale",
-    description: "Prepara la ricevuta e controlla i limiti.",
+    description: "Prepara la ricevuta e verifica la soglia contributiva.",
     href: "/calcolatori/ricevuta",
     action: "Scopri",
     Icon: FileText,

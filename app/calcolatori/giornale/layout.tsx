@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: `Registro Incassi Forfettario ${TAX_YEAR} | BurZero`,
     description:
       "Logga ogni incasso e vedi immediatamente quanto puoi spendere e quanto accantonare. Tax Cliff Monitor aggiornato in automatico.",
-    url: "https://www.bur0.click/calcolatori/giornale",
+    url: "https://burzero.alemstudio.it/calcolatori/giornale",
     type: "website",
   },
 };

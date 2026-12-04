@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Calcola Acconto Imposta Sostitutiva 2026 | BurZero",
     description:
       "Scopri quanto devi pagare di acconto sull'imposta sostitutiva e quando. Scadenza 30 novembre.",
-    url: "https://www.bur0.click/calcolatori/acconto",
+    url: "https://burzero.alemstudio.it/calcolatori/acconto",
     type: "website",
   },
 };

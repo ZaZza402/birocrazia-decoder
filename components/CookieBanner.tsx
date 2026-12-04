@@ -1,53 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import Link from "next/link";
 
-export default function CookieBanner() {
-  const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return !localStorage.getItem("buro_cookie_consent");
-  });
+const subscribe = () => () => {};
+const getDismissed = () => Boolean(localStorage.getItem("buro_cookie_consent"));
+const getServerDismissed = () => true;
 
-  const acceptCookies = () => {
+export default function CookieBanner() {
+  const [closed, setClosed] = useState(false);
+  const dismissed = useSyncExternalStore(subscribe, getDismissed, getServerDismissed);
+
+  const acknowledge = () => {
     localStorage.setItem("buro_cookie_consent", "true");
-    setIsVisible(false);
-    // Initialize Analytics here if you have them (e.g., Vercel Analytics)
+    setClosed(true);
   };
 
-  if (!isVisible) return null;
+  if (closed || dismissed) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 bg-slate-900 text-white p-6 rounded-2xl shadow-2xl z-50 border border-slate-700 animate-in slide-in-from-bottom duration-300">
-      <div className="flex justify-between items-start mb-4">
-        <h3 className="font-bold text-lg">🍪 Solo Cookie Tecnici</h3>
+    <aside
+      aria-label="Informazioni sulla privacy"
+      className="fixed bottom-3 left-3 right-3 z-50 border border-zinc-300 bg-white p-4 text-zinc-950 shadow-lg sm:bottom-5 sm:left-auto sm:right-5 sm:w-80"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="text-sm font-bold">Privacy e dati di navigazione</h2>
         <button
-          onClick={() => setIsVisible(false)}
-          className="text-slate-400 hover:text-white transition-colors"
+          onClick={() => setClosed(true)}
+          className="text-zinc-500 hover:text-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
           aria-label="Chiudi banner"
         >
-          <X className="w-5 h-5" />
+          <X className="h-4 w-4" />
         </button>
       </div>
-      <p className="text-sm text-slate-300 mb-6 leading-relaxed">
-        Non ci interessa tracciarti. Usiamo cookie e local storage solo per
-        salvare i tuoi calcoli sul dispositivo e far funzionare l&apos;app.
+      <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+        Il sito usa Google Analytics e salva alcuni dati nel browser.
       </p>
-      <div className="flex gap-3">
+      <div className="mt-4 flex items-center gap-4">
         <button
-          onClick={acceptCookies}
-          className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-bold text-sm transition-colors"
+          onClick={acknowledge}
+          className="bg-zinc-950 px-4 py-2 text-sm font-bold text-white hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
         >
           Ho capito
         </button>
         <Link
           href="/privacy"
-          className="flex-1 flex items-center justify-center border border-slate-600 hover:bg-slate-800 text-slate-300 py-2 px-4 rounded-lg font-bold text-sm transition-colors"
+          className="text-sm font-semibold text-zinc-700 underline underline-offset-4 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
         >
-          Info
+          Informativa privacy
         </Link>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
             <li>📊 Confronta Scenari Multipli</li>
           </ul>
           <p style="font-size: 14px; color: #6b7280; margin-top: 30px;">
-            Ricevuto da: <strong>bur0.click</strong><br>
+            Ricevuto da: <strong>burzero.alemstudio.it</strong><br>
             Data: ${new Date().toLocaleString("it-IT", {
               timeZone: "Europe/Rome",
             })}
@@ -88,7 +88,7 @@ Funzionalità richieste:
 - White Label (Logo personalizzato)
 - Confronta Scenari Multipli
 
-Ricevuto da: bur0.click
+Ricevuto da: burzero.alemstudio.it
 Data: ${new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" })}
       `,
     };

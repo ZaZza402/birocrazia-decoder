@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Trova il tuo Codice ATECO ${ATECO_RULESET_YEAR} | BurZero`,
     description: `Cerca per descrizione dell'attività e trova subito il codice ATECO e il coefficiente forfettario. Nomenclatura ${ATECO_CATALOG_NOMENCLATURE_YEAR}, regole ${ATECO_RULESET_YEAR}.`,
-    url: "https://www.bur0.click/calcolatori/ateco",
+    url: "https://burzero.alemstudio.it/calcolatori/ateco",
     type: "website",
   },
 };
@@ -27,7 +27,7 @@ export default function AtecoLayout({
     "@type": "WebApplication",
     name: `Trova Codice ATECO ${ATECO_RULESET_YEAR} - BurZero`,
     description: `Strumento di ricerca codici ATECO per Partita IVA e Regime Forfettario. Catalogo ${ATECO_CATALOG_NOMENCLATURE_YEAR}, regole fiscali ${ATECO_RULESET_YEAR}.`,
-    url: "https://www.bur0.click/calcolatori/ateco",
+    url: "https://burzero.alemstudio.it/calcolatori/ateco",
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web Browser",
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },

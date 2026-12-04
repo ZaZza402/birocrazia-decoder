@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tax Cliff Monitor 2026 | BurZero",
     description: `Traccia il tuo fatturato mensile e scopri quando sei vicino alla Tax Cliff di €${FORFETTARIO_EXIT_CLIFF.toLocaleString("it-IT")}.`,
-    url: "https://www.bur0.click/calcolatori/cliff",
+    url: "https://burzero.alemstudio.it/calcolatori/cliff",
     type: "website",
   },
 };

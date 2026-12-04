@@ -48,7 +48,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `https://www.bur0.click/calcolatori/ateco/${slug}`,
+      url: `https://burzero.alemstudio.it/calcolatori/ateco/${slug}`,
       type: "website",
     },
   };

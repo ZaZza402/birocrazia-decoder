@@ -1,235 +1,231 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { FileText, Loader2 } from "lucide-react";
+import type { RicevutaData } from "@/components/RicevutaDocument";
 import {
-  FileText,
-  Bell,
-  CheckCircle2,
-  AlertTriangle,
-  ShieldCheck,
-  Loader2,
-  ArrowLeft,
-} from "lucide-react";
-import Link from "next/link";
+  BOLLO_CENTS,
+  calculateRicevuta,
+  formatEuroCents,
+  parseEuroCents,
+} from "@/lib/ricevuta-utils";
+
+const fieldClass =
+  "mt-2 w-full border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-950 focus:outline-none focus:ring-2 focus:ring-red-600";
+const labelClass = "block text-sm font-semibold text-zinc-800";
 
 export default function RicevutaPageClient() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+  const [number, setNumber] = useState("");
+  const [date, setDate] = useState("");
+  const [prestatore, setPrestatore] = useState("");
+  const [committente, setCommittente] = useState("");
+  const [description, setDescription] = useState("");
+  const [gross, setGross] = useState("");
+  const [previous, setPrevious] = useState("");
+  const [withholding, setWithholding] = useState<"" | "yes" | "no">("");
+  const [generating, setGenerating] = useState(false);
   const [error, setError] = useState("");
+  const [download, setDownload] = useState<{ url: string; fileName: string } | null>(null);
+  const formRevision = useRef(0);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const grossCents = parseEuroCents(gross);
+  const previousCents = parseEuroCents(previous);
+  const totals =
+    grossCents !== null && grossCents > 0 && previousCents !== null && withholding !== ""
+      ? calculateRicevuta(grossCents, previousCents, withholding === "yes")
+      : null;
+
+  useEffect(() => {
+    return () => {
+      if (download) URL.revokeObjectURL(download.url);
+    };
+  }, [download]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError("");
-    setStatus("loading");
 
-    try {
-      const response = await fetch("/api/notify-ricevuta", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Errore durante l'invio");
-      }
-
-      setStatus("success");
-      setEmail("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Errore durante l'invio");
-      setStatus("idle");
+    if (!number.trim() || !date || !prestatore.trim() || !committente.trim() || !description.trim()) {
+      setError("Completa tutti i dati della ricevuta prima di scaricare il PDF.");
+      return;
     }
-  };
+    if (grossCents === null || grossCents <= 0 || previousCents === null) {
+      setError("Inserisci importi validi: usa cifre e al massimo due decimali. Il compenso deve essere maggiore di zero.");
+      return;
+    }
+    if (!totals) {
+      setError("Indica se il committente applica la ritenuta d'acconto.");
+      return;
+    }
+    if (totals.exceedsThreshold) {
+      setError("Il PDF non è disponibile oltre la franchigia INPS: consulta un professionista per calcolare i contributi dovuti.");
+      return;
+    }
+
+    const revision = formRevision.current;
+    setGenerating(true);
+    try {
+      const [{ pdf }, { default: RicevutaDocument }] = await Promise.all([
+        import("@react-pdf/renderer"),
+        import("@/components/RicevutaDocument"),
+      ]);
+      const data: RicevutaData = {
+        number: number.trim(),
+        date,
+        prestatore: prestatore.trim(),
+        committente: committente.trim(),
+        description: description.trim(),
+        grossCents,
+        withholding: withholding === "yes",
+        withholdingCents: totals.withholdingCents,
+        netCents: totals.netCents,
+        bolloRequired: totals.bolloRequired,
+      };
+      const blob = await pdf(<RicevutaDocument data={data} />).toBlob();
+      if (revision !== formRevision.current) {
+        setError("I dati sono cambiati durante la creazione del PDF. Scarica di nuovo la ricevuta.");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const fileName = `ricevuta-occasionale-${date}.pdf`;
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setDownload({ url, fileName });
+    } catch (cause) {
+      console.error("Errore nella generazione della ricevuta PDF:", cause);
+      setError("Non è stato possibile creare il PDF. Riprova; se il problema persiste, usa un altro browser.");
+    } finally {
+      setGenerating(false);
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center pt-20 px-4 pb-8 font-sans text-zinc-900 sm:px-6">
-      <div className="max-w-4xl w-full">
-        {/* Back Button */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-zinc-600 hover:text-zinc-950 mb-5 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Torna alla Home</span>
-        </Link>
-
-        <div className="bg-white shadow-sm overflow-hidden border border-zinc-200">
-          {/* Header Section */}
-          <div className="bg-zinc-950 p-6 sm:p-10 text-center text-white relative overflow-hidden">
-            <div className="relative z-10 flex flex-col items-center">
-              <div className="w-14 h-14 bg-red-600/20 border border-red-500/40 flex items-center justify-center mb-5">
-                <FileText className="w-8 h-8 text-white" />
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-black mb-4 tracking-tight leading-tight">
-                Generatore Ricevute
-                <span className="block text-red-400">
-                  Prestazione Occasionale
-                </span>
-              </h1>
-              <p className="text-zinc-300 text-base sm:text-lg max-w-lg mx-auto leading-relaxed">
-                Smetti di usare template Word rotti. Crea ricevute fiscalmente
-                perfette, calcola la ritenuta e monitora il limite dei €5.000.
-              </p>
-            </div>
-          </div>
-
-          {/* The "Pain & Solution" Grid */}
-          <div className="p-5 sm:p-10">
-            {/* Subtitle */}
-            <div className="text-center mb-10">
-              <p className="text-zinc-600 text-base sm:text-lg">
-                <span className="font-bold text-zinc-950">
-                  Anche se è solo un lavoretto
-                </span>
-                , i numeri devono essere giusti.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 mb-9">
-              <div>
-                <h3 className="text-sm font-bold text-zinc-600 uppercase tracking-wider mb-4 flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-500" />
-                  Il Problema
-                </h3>
-                <ul className="space-y-3 text-zinc-600 text-sm font-medium">
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400 text-lg">×</span>
-                    <span>Calcoli della Ritenuta (20%) sbagliati</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400 text-lg">×</span>
-                    <span>Dimentichi la Marca da Bollo (€2)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400 text-lg">×</span>
-                    <span>Superi i €5.000 senza accorgertene</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400 text-lg">×</span>
-                    <span>PDF brutti e poco professionali</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-sm font-bold text-zinc-600 uppercase tracking-wider mb-4 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-green-500" />
-                  LA SOLUZIONE{" "}
-                  <span className="tracking-tight">
-                    <span className="font-normal">Bur</span>
-                    <span className="font-black text-red-600">Zero</span>
-                  </span>
-                </h3>
-                <ul className="space-y-3 text-slate-800 text-sm font-bold">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-red-600 flex-shrink-0" />
-                    <span>Calcolo Netto/Lordo Automatico</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-red-600 flex-shrink-0" />
-                    <span>Alert Marca da Bollo & Limiti</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-red-600 flex-shrink-0" />
-                    <span>Logica B2B (Aziende) vs Privati</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-red-600 flex-shrink-0" />
-                    <span>PDF Pro pronto da firmare</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* CTA Section */}
-            <div className="bg-stone-50 p-5 sm:p-7 border border-zinc-200 text-center">
-              {status === "success" ? (
-                <div className="py-6 animate-in fade-in zoom-in duration-300">
-                  <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-zinc-950 mb-2">
-                    Sei in lista!
-                  </h3>
-                  <p className="text-zinc-600">
-                    Ti avviseremo appena lo strumento sarà online (questione di
-                    giorni).
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <h3 className="text-xl font-bold text-zinc-950 mb-2">
-                    In arrivo a brevissimo
-                  </h3>
-                  <p className="text-zinc-600 mb-5 text-sm">
-                    Stiamo preparando il generatore PDF. Lascia la tua email per
-                    ricevere una sola notifica quando sarà pronto.
-                  </p>
-                  <form
-                    onSubmit={handleSubmit}
-                    className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-                  >
-                    <input
-                      type="email"
-                      placeholder="tua@email.com"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      disabled={status === "loading"}
-                      className="flex-1 min-w-0 px-4 py-3 border border-zinc-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    />
-                    <button
-                      type="submit"
-                      disabled={status === "loading"}
-                      className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-5 transition-colors disabled:opacity-70 flex items-center justify-center gap-2"
-                    >
-                      {status === "loading" ? (
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                      ) : (
-                        <>
-                          <Bell className="w-4 h-4" />
-                          Avvisami
-                        </>
-                      )}
-                    </button>
-                  </form>
-                  {error && (
-                    <p className="mt-3 text-sm text-red-600">{error}</p>
-                  )}
-                  <p className="text-xs text-zinc-500 mt-4">
-                    Nessuno spam. Solo una email quando lo strumento sarà
-                    pronto.
-                  </p>
-                  <p className="text-xs text-zinc-500 mt-2">
-                    Strumento BurZero gestito da Alem Studio.{" "}
-                    <a
-                      href="mailto:info@alemstudio.it?subject=Ricevuta%20Prestazione%20Occasionale"
-                      className="font-semibold text-zinc-700 underline underline-offset-2 hover:text-red-600"
-                    >
-                      Contatti
-                    </a>
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Additional Info */}
-        <div className="mt-8 text-center">
-          <p className="text-zinc-600">
-            Nel frattempo, prova il nostro{" "}
-            <Link
-              href="/calcolatori/forfettario"
-              className="text-red-600 hover:text-red-700 font-semibold underline"
-            >
-              Simulatore Fiscale Forfettario
-            </Link>
+    <main className="min-h-screen bg-stone-50 px-4 pb-16 pt-24 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <header className="mb-8 max-w-3xl">
+          <h1 className="text-3xl font-black tracking-tight text-zinc-950 sm:text-4xl">
+            Ricevuta per prestazione occasionale
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-zinc-600">
+            Inserisci i dati, controlla il compenso e scarica la ricevuta in PDF.
+            Il documento viene creato nel browser, senza inviare i dati del modulo.
           </p>
-        </div>
+        </header>
+
+        <form
+          onSubmit={handleSubmit}
+          onChange={() => {
+            formRevision.current += 1;
+            setDownload(null);
+            setError("");
+          }}
+          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"
+        >
+          <div className="space-y-6">
+            <section className="border border-zinc-200 bg-white p-5 sm:p-7">
+              <h2 className="text-xl font-bold text-zinc-950">Dati della ricevuta</h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <label className={labelClass}>
+                  Numero ricevuta
+                  <input className={fieldClass} value={number} onChange={(e) => setNumber(e.target.value)} maxLength={30} required />
+                </label>
+                <label className={labelClass}>
+                  Data
+                  <input className={fieldClass} type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+                </label>
+                <label className={labelClass}>
+                  Prestatore
+                  <span className="mt-1 block font-normal text-zinc-600">Nome, indirizzo e codice fiscale</span>
+                  <textarea className={fieldClass} rows={4} maxLength={300} value={prestatore} onChange={(e) => setPrestatore(e.target.value)} required />
+                </label>
+                <label className={labelClass}>
+                  Committente
+                  <span className="mt-1 block font-normal text-zinc-600">Nome o ragione sociale, indirizzo e codice fiscale o partita IVA</span>
+                  <textarea className={fieldClass} rows={4} maxLength={300} value={committente} onChange={(e) => setCommittente(e.target.value)} required />
+                </label>
+                <label className={`${labelClass} sm:col-span-2`}>
+                  Descrizione della prestazione
+                  <textarea className={fieldClass} rows={3} maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} required />
+                </label>
+              </div>
+            </section>
+
+            <section className="border border-zinc-200 bg-white p-5 sm:p-7">
+              <h2 className="text-xl font-bold text-zinc-950">Compenso e ritenuta</h2>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <label className={labelClass}>
+                  Compenso lordo (€)
+                  <input className={fieldClass} inputMode="decimal" placeholder="Es. 500,00" value={gross} onChange={(e) => setGross(e.target.value)} required />
+                </label>
+                <label className={labelClass}>
+                  Altri compensi occasionali nell&apos;anno (€)
+                  <span className="mt-1 block font-normal text-zinc-600">Da tutti i committenti, escluso questo compenso. Inserisci 0 se non ne hai ricevuti.</span>
+                  <input className={fieldClass} inputMode="decimal" placeholder="Es. 0" value={previous} onChange={(e) => setPrevious(e.target.value)} required />
+                </label>
+              </div>
+              <fieldset className="mt-6">
+                <legend className="text-sm font-semibold text-zinc-800">Il committente applica la ritenuta d&apos;acconto?</legend>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-600">
+                  In genere la applica un committente sostituto d&apos;imposta; un privato normalmente no. Se hai dubbi, chiedi al committente o a un professionista.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-5 text-sm text-zinc-800">
+                  <label className="flex items-center gap-2"><input type="radio" name="withholding" value="yes" checked={withholding === "yes"} onChange={() => setWithholding("yes")} required /> Sì, 20%</label>
+                  <label className="flex items-center gap-2"><input type="radio" name="withholding" value="no" checked={withholding === "no"} onChange={() => setWithholding("no")} /> No</label>
+                </div>
+              </fieldset>
+            </section>
+          </div>
+
+          <aside className="border border-zinc-200 bg-white p-5 sm:p-6 lg:sticky lg:top-24">
+            <h2 className="text-xl font-bold text-zinc-950">Riepilogo</h2>
+            {totals && grossCents !== null ? (
+              <div className="mt-5 space-y-3 text-sm text-zinc-700">
+                <div className="flex justify-between gap-3"><span>Compenso lordo</span><strong>{formatEuroCents(grossCents)}</strong></div>
+                <div className="flex justify-between gap-3"><span>Ritenuta {withholding === "yes" ? "20%" : "non applicata"}</span><strong>- {formatEuroCents(totals.withholdingCents)}</strong></div>
+                <div className="flex justify-between gap-3 border-t border-zinc-200 pt-4 text-base text-zinc-950"><span className="font-bold">Netto da corrispondere</span><strong>{formatEuroCents(totals.netCents)}</strong></div>
+                <p className="leading-relaxed text-zinc-600">
+                  {totals.bolloRequired
+                    ? `Bollo di ${formatEuroCents(BOLLO_CENTS)} sull'originale: a carico del prestatore, non incluso nel netto.`
+                    : "Bollo non richiesto per questo importo."}
+                </p>
+                {totals.exceedsThreshold && (
+                  <p role="alert" className="border-l-4 border-red-600 bg-red-50 p-3 leading-relaxed text-red-900">
+                    Il totale supera €5.000. Questa versione non calcola i contributi INPS: il PDF è bloccato. Consulta un professionista.
+                  </p>
+                )}
+              </div>
+            ) : (
+              <p className="mt-4 text-sm leading-relaxed text-zinc-600">Inserisci gli importi e scegli se applicare la ritenuta per vedere il riepilogo.</p>
+            )}
+            <button type="submit" disabled={generating} className="mt-6 flex w-full items-center justify-center gap-2 bg-red-700 px-5 py-3.5 text-sm font-bold text-white hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60">
+              {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
+              {generating ? "Creazione PDF..." : "Scarica ricevuta PDF"}
+            </button>
+            {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+            {download && (
+              <p role="status" className="mt-3 text-sm text-zinc-700">
+                PDF creato. <a className="font-semibold underline" href={download.url} download={download.fileName}>Scaricalo di nuovo</a>.
+              </p>
+            )}
+          </aside>
+        </form>
+
+        <section className="mt-8 max-w-3xl border-t border-zinc-200 pt-6 text-sm leading-relaxed text-zinc-700">
+          <h2 className="text-lg font-bold text-zinc-950">Prima di usare la ricevuta</h2>
+          <p className="mt-3">
+            Questo strumento riguarda il lavoro autonomo occasionale, non il Libretto Famiglia o il Contratto di prestazione occasionale INPS. I €5.000 sono una franchigia contributiva annuale, non un limite che determina da solo l&apos;occasionalità dell&apos;attività.
+            Per prudenza il controllo usa i compensi lordi indicati e blocca il PDF se la somma supera la soglia; non calcola contributi o situazioni particolari.
+          </p>
+          <p className="mt-3">
+            Il risultato è indicativo: verifica dati, ritenuta, bollo e obblighi previdenziali con un professionista.
+            {" "}<a className="font-semibold underline" href="https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49893.i-contributi-dei-lavoratori-autonomi-occasionali.html" target="_blank" rel="noopener noreferrer">Approfondimento INPS sulla franchigia</a>.
+          </p>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: "Simulatore Regime Forfettario 2026 | BurZero",
     description:
       "Calcola esattamente quanto risparmi tra Regime Forfettario e Ordinario. Report PDF gratuito.",
-    url: "https://www.bur0.click/calcolatori/forfettario",
+    url: "https://burzero.alemstudio.it/calcolatori/forfettario",
     type: "website",
   },
 };

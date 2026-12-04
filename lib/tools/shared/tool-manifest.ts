@@ -51,6 +51,6 @@ export const TOOL_MANIFEST: ToolDefinition[] = [
     route: "/calcolatori/ricevuta",
     pageFile: "app/calcolatori/ricevuta/page.tsx",
     primaryComponent: "app/calcolatori/ricevuta/RicevutaPageClient.tsx",
-    sharedModules: ["lib/tools/shared/index.ts"],
+    sharedModules: ["lib/tools/shared/index.ts", "lib/ricevuta-utils.ts"],
   },
 ];

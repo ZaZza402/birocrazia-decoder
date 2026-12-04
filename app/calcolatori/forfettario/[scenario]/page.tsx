@@ -30,7 +30,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${scenario.title} | BurZero`,
       description: scenario.description,
-      url: `https://www.bur0.click/calcolatori/forfettario/${scenario.slug}`,
+      url: `https://burzero.alemstudio.it/calcolatori/forfettario/${scenario.slug}`,
       type: "website",
     },
   };

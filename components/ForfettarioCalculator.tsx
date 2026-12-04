@@ -344,6 +344,22 @@ export default function ForfettarioCalculator({
           </button>
         </div>
 
+        <aside className="mb-6 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-zinc-800">
+          <strong>Proposta per il 2027:</strong> il disegno di legge di bilancio
+          prevede una soglia di €100.000 per il forfettario ai fini delle
+          imposte sui redditi, con soglie IVA distinte. È ancora in esame e può
+          cambiare; questa simulazione applica solo le regole 2026.{" "}
+          <a
+            href="https://www.camera.it/leg19/126?ancora&idDocumento=3174-bis&leg=19"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-2"
+          >
+            Stato del disegno di legge
+          </a>
+          {" "}(verificato il 4 dicembre 2026).
+        </aside>
+
         {/* ── MAIN GRID ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* ── LEFT: INPUTS ── */}

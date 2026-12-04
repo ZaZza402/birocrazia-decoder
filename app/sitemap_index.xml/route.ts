@@ -3,5 +3,5 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
-  return NextResponse.redirect("https://www.bur0.click/sitemap.xml", 308);
+  return NextResponse.redirect("https://burzero.alemstudio.it/sitemap.xml", 308);
 }

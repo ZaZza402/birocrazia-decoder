@@ -78,7 +78,7 @@ const STEPS: Step[] = [
     num: "07",
     label: "Ricevi",
     title: "Ricevuta Prestazione Occasionale",
-    desc: "Calcola ritenuta, bollo e limite annuo",
+    desc: "Calcola ritenuta e bollo, poi scarica il PDF",
     href: "/calcolatori/ricevuta",
     Icon: FileText,
   },
