@@ -21,7 +21,10 @@ export default function ImageJsonLd({
     encodingFormat: image.src.endsWith(".webp") ? "image/webp" : "image/jpeg",
     creator: { "@type": "Organization", name: "BurZero" },
     copyrightHolder: { "@type": "Organization", name: "BurZero" },
-    acquireLicensePage: `${SITE_URL}/termini`,
+    creditText: "BurZero",
+    copyrightNotice: "BurZero",
+    license: `${SITE_URL}/termini#proprieta-intellettuale`,
+    acquireLicensePage: `${SITE_URL}/termini#proprieta-intellettuale`,
     representativeOfPage: true,
     mainEntityOfPage: pageUrl,
   };

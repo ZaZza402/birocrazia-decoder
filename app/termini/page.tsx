@@ -124,7 +124,7 @@ export default function TermsPage() {
           </section>
 
           {/* 5 */}
-          <section className="border-b border-zinc-100 pb-8">
+          <section id="proprieta-intellettuale" className="border-b border-zinc-100 pb-8">
             <p className="text-xs uppercase tracking-editorial font-semibold text-zinc-600 mb-3">
               05
             </p>
@@ -132,7 +132,7 @@ export default function TermsPage() {
               Propriet&agrave; Intellettuale
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Tutti i contenuti, il codice, il design e gli algoritmi di BurZero
+              Tutti i contenuti, incluse le immagini, il codice, il design e gli algoritmi di BurZero
               sono di propriet&agrave; esclusiva dell&apos;autore. &Egrave;
               vietata la riproduzione, distribuzione o uso commerciale senza
               autorizzazione scritta.
